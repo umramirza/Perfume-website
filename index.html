@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NAJM — Extrait de Parfum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --gold-dark: #a07830;
+      --black: #0d0d0d;
+      --off-white: #f8f6f1;
+      --cream: #f2ede4;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--off-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #fff;
+      border-bottom: 1px solid #e8e3d8;
+      box-shadow: 0 1px 12px rgba(0,0,0,.06);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--black);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 4px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width .35s;
+    }
+    .nav-links a:hover { color: var(--gold-dark); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-actions { display: flex; align-items: center; gap: 20px; }
+    .nav-actions button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 17px;
+      color: var(--text);
+      transition: color .3s;
+      position: relative;
+    }
+    .nav-actions button:hover { color: var(--gold-dark); }
+    #cart-count {
+      position: absolute;
+      top: -6px;
+      right: -7px;
+      background: var(--black);
+      color: #fff;
+      font-size: 9px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(110deg, #f0ebe0 0%, #e8dfd0 40%, #d5c9b5 100%);
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 70% 50%, rgba(201,168,76,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 60px 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(64px, 8vw, 100px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: var(--black);
+    }
+    .hero-subtitle {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 300;
+      color: #5a4a3a;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 20px 0;
+    }
+    .hero-divider span { width: 40px; height: 1px; background: var(--gold); }
+    .hero-divider i { color: var(--gold); font-size: 10px; }
+    .hero-desc {
+      font-size: 15px;
+      color: #5a4a3a;
+      line-height: 1.7;
+      max-width: 380px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--black);
+      color: #fff;
+      border: 2px solid var(--black);
+      padding: 16px 36px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--black);
+      border: 2px solid var(--black);
+      padding: 16px 32px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--black); color: #fff; }
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      position: relative;
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      max-width: 480px;
+      object-fit: contain;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,.18));
+      transition: transform .8s cubic-bezier(.34,1.56,.64,1);
+    }
+    .hero-image-wrap img:hover { transform: scale(1.04) translateY(-8px); }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      display: block;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 400;
+      text-align: center;
+      color: var(--black);
+    }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0 48px;
+    }
+    .section-divider span { width: 50px; height: 1px; background: var(--gold); }
+    .section-divider i { color: var(--gold); font-size: 10px; }
+
+    /* ── PRODUCTS ── */
+    .products-section {
+      padding: 80px 0;
+      background: #fff;
+    }
+    .products-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .product-card {
+      background: var(--off-white);
+      border: 1px solid #e8e3d8;
+      border-radius: 4px;
+      overflow: hidden;
+      transition: box-shadow .4s, transform .4s;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0,0,0,.12);
+    }
+    .product-img-wrap {
+      position: relative;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      background: linear-gradient(135deg, #f5f0e8 0%, #ede6d8 100%);
+      overflow: hidden;
+    }
+    .product-img-wrap.amirah-bg {
+      background: linear-gradient(135deg, #f5ece0 0%, #e8d5bf 100%);
+    }
+    .product-img-wrap img {
+      max-height: 280px;
+      width: auto;
+      object-fit: contain;
+      transition: transform .7s cubic-bezier(.34,1.56,.64,1);
+      filter: drop-shadow(0 16px 32px rgba(0,0,0,.15));
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.08) rotate(2deg);
+    }
+    .badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 6px 16px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+    .badge-black { background: var(--black); color: #fff; }
+    .badge-gold { background: var(--gold-dark); color: #fff; }
+    .product-info {
+      padding: 28px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .product-name {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .product-type {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .product-price-wrap { text-align: right; }
+    .price-old {
+      font-size: 13px;
+      color: #aaa;
+      text-decoration: line-through;
+    }
+    .price-new {
+      font-family: var(--serif);
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--black);
+      line-height: 1;
+    }
+    .btn-cart {
+      width: 100%;
+      padding: 18px;
+      background: var(--black);
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s;
+    }
+    .btn-cart:hover { background: var(--gold-dark); }
+
+    /* ── WHY NAJM ── */
+    .why-section {
+      padding: 80px 0;
+      background: var(--off-white);
+    }
+    .why-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 16px;
+    }
+    .why-card {
+      background: #fff;
+      border: 1px solid #e8e3d8;
+      padding: 36px 28px;
+      text-align: center;
+      transition: box-shadow .3s, transform .3s;
+    }
+    .why-card:hover { transform: translateY(-4px); box-shadow: 0 16px 32px rgba(0,0,0,.08); }
+    .why-icon {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+    }
+    .why-card h4 {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 10px;
+    }
+    .why-card p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ── OFFER BANNER ── */
+    .offer-banner {
+      background: var(--black);
+      padding: 60px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .offer-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .offer-text { position: relative; z-index: 1; text-align: center; }
+    .offer-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .offer-title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .offer-subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+    #countdown {
+      font-size: 13px;
+      color: var(--gold-light);
+      margin-top: 12px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+    .offer-bottles { position: relative; z-index: 1; display: flex; gap: 20px; align-items: flex-end; }
+    .offer-bottles img {
+      height: 200px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,.5));
+    }
+    .btn-gold {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 14px 40px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s;
+      text-decoration: none;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+
+    /* ── SOCIAL PROOF ── */
+    .proof-section {
+      padding: 70px 32px;
+      background: #fff;
+      text-align: center;
+    }
+    .proof-stars { font-size: 28px; color: var(--gold); letter-spacing: 4px; margin-bottom: 16px; }
+    .proof-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .proof-stat { }
+    .proof-num {
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 72px);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--black);
+    }
+    .proof-label { font-size: 13px; color: var(--muted); margin-top: 4px; letter-spacing: 1px; }
+    .proof-divider { width: 1px; height: 70px; background: #e0dbd0; }
+    .proof-quote {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-style: italic;
+      color: var(--muted);
+      margin-top: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0a0a0a;
+      color: rgba(255,255,255,.7);
+      padding: 70px 32px 40px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.2fr;
+      gap: 48px;
+    }
+    .footer-brand .logo-text { color: #fff; font-size: 28px; }
+    .footer-brand .logo-icon { background: #fff; color: #000; }
+    .footer-tagline { font-size: 13px; margin-top: 16px; max-width: 220px; line-height: 1.7; }
+    .footer-social { display: flex; gap: 16px; margin-top: 28px; }
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      font-size: 15px;
+      transition: border-color .3s, color .3s;
+    }
+    .footer-social a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      margin-bottom: 20px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,.7);
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: color .3s;
+    }
+    .footer-col a:hover { color: #fff; }
+    .footer-wa { font-size: 11px; color: rgba(255,255,255,.35); letter-spacing: 2px; margin-bottom: 8px; }
+    .footer-wa-num {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .footer-wa-num i { margin-right: 6px; }
+    .footer-bottom {
+      max-width: 1280px;
+      margin: 48px auto 0;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── CART DRAWER ── */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s;
+    }
+    .cart-overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 400px;
+      max-width: 100vw;
+      background: #fff;
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform .45s cubic-bezier(.4,0,.2,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 40px rgba(0,0,0,.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      padding: 28px 28px 20px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cart-header h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 400;
+    }
+    .cart-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #999;
+      transition: color .2s;
+      line-height: 1;
+    }
+    .cart-close:hover { color: var(--black); }
+    .cart-items { flex: 1; padding: 24px 28px; overflow-y: auto; }
+    .cart-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #aaa; gap: 12px; }
+    .cart-empty i { font-size: 40px; }
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .cart-item-thumb {
+      width: 72px;
+      height: 72px;
+      background: var(--cream);
+      border-radius: 4px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #999;
+      overflow: hidden;
+    }
+    .cart-item-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .cart-item-details { flex: 1; }
+    .cart-item-name { font-weight: 500; font-size: 14px; }
+    .cart-item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cart-item-price { font-family: var(--serif); font-size: 22px; margin-top: 6px; }
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #ccc;
+      cursor: pointer;
+      font-size: 20px;
+      align-self: flex-start;
+      transition: color .2s;
+      padding: 0;
+      line-height: 1;
+    }
+    .cart-item-remove:hover { color: #e55; }
+    .cart-footer {
+      padding: 24px 28px;
+      border-top: 1px solid #eee;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cart-total-label { font-size: 13px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .cart-total-price { font-family: var(--serif); font-size: 32px; font-weight: 500; }
+    .btn-checkout {
+      width: 100%;
+      padding: 18px;
+      background: var(--black);
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s;
+    }
+    .btn-checkout:hover { background: var(--gold-dark); }
+    .cart-cod { text-align: center; font-size: 11px; color: var(--muted); margin-top: 12px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--black);
+      color: #fff;
+      padding: 14px 22px;
+      border-radius: 40px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 9999;
+      box-shadow: 0 8px 24px rgba(0,0,0,.3);
+      animation: slideUp .3s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-desc { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-divider { justify-content: center; }
+      .hero-image-wrap { justify-content: center; }
+      .products-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .offer-banner { flex-direction: column; gap: 40px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .proof-divider { display: none; }
+      .proof-row { gap: 28px; }
+      .offer-bottles img { height: 130px; }
+    }
+    
+    /* ===== BADGE MOBILE FIX ===== */
+
+.product-img-wrap {
+    position: relative;
+}
+
+.product-img-wrap img {
+    position: relative;
+    z-index: 1;
+}
+
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+nav {
+    z-index: 10000 !important;
+}
+
+@media (max-width: 600px) {
+
+    .badge {
+        top: 10px;
+        left: 10px;
+        font-size: 9px;
+        padding: 5px 12px;
+        z-index: 2;
+    }
+
+    .product-img-wrap img {
+        max-height: 240px;
+    }
+}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="window.scrollTo(0,0); return false;">
+      <div class="logo-icon">✦</div>
+      <span class="logo-text">NAJM</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#products">SHOP</a></li>
+      <li><a href="#">COLLECTIONS</a></li>
+      <li><a href="#">THE HOUSE</a></li>
+      <li><a href="#">JOURNAL</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+      <button title="Cart" onclick="toggleCart()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="dot"></span> SIGNATURE COLLECTION</div>
+      <h1 class="hero-title">NAJM<br></h1>
+      <p class="hero-subtitle">Extrait De Parfum</p>
+      <div class="hero-divider">
+        <span></span>
+        <i class="fa-solid fa-star" style="font-size:8px"></i>
+        <span></span>
+      </div>
+      <p class="hero-desc">A timeless woody oriental masterpiece. Bold. Elegant. Unforgettable.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="addToCart('NAJM ERA', 749, 'https://i.imgur.com/9kL2vXj.png')">SHOP NOW — ₹749</button>
+        <a href="#products" class="btn-outline">EXPLORE COLLECTION</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img
+        src="img2.jpeg"
+        alt="NAJM ERA Extrait de Parfum"
+        onerror="this.onerror=null; this.src='https://placehold.co/480x520/e8dfd0/5a4a3a?text=NAJM+ERA';"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="products-inner">
+    <span class="section-label">EXCLUSIVE TO NAJM</span>
+    <h2 class="section-title">Signature Editions</h2>
+    <div class="section-divider">
+      <span></span><i class="fa-solid fa-star" style="font-size:8px"></i><span></span>
+    </div>
+
+    <div class="products-grid">
+      <!-- ERA -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="badge badge-black">BESTSELLER</span>
+          <img
+            src="img2.jpeg"
+            alt="NAJM ERA"
+            onerror="this.onerror=null; this.src='https://placehold.co/300x320/e8dfd0/5a4a3a?text=NAJM+ERA';"
+          />
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div>
+              <div class="product-name">NAJM ASR</div>
+              <div class="product-type">Extrait de Parfum • 50ml</div>
+            </div>
+            <div class="product-price-wrap">
+              <div class="price-old">₹1,200</div>
+              <div class="price-new">₹749</div>
+            </div>
+          </div>
+          <button class="btn-cart" onclick="addToCart('NAJM ERA', 749, 'https://i.imgur.com/9kL2vXj.png')">ADD TO CART</button>
+        </div>
+      </div>
+
+      <!-- AMIRAH -->
+      <div class="product-card">
+        <div class="product-img-wrap amirah-bg">
+          <span class="badge badge-gold">LUXURY PICK</span>
+          <img
+            src="img1.jpeg"
+            alt="NAJM AMIRAH"
+            onerror="this.onerror=null; this.src='https://placehold.co/300x320/e8d5bf/7a4a2a?text=NAJM+AMIRAH';"
+          />
+        </div>
+        <div class="product-info">
+          <div class="product-meta">
+            <div>
+              <div class="product-name">NAJM AMIRAH</div>
+              <div class="product-type">Extrait de Parfum • 50ml</div>
+            </div>
+            <div class="product-price-wrap">
+              <div class="price-old">₹1,200</div>
+              <div class="price-new">₹749</div>
+            </div>
+          </div>
+          <button class="btn-cart" onclick="addToCart('NAJM AMIRAH', 749, 'https://i.imgur.com/0nM5L9p.png')">ADD TO CART</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NAJM -->
+<section class="why-section">
+  <div class="why-inner">
+    <span class="section-label">WHY NAJM?</span>
+    <div class="why-grid">
+      <div class="why-card">
+        <i class="fa-solid fa-hourglass-half why-icon"></i>
+        <h4>Long Lasting</h4>
+        <p>8–10 hours of premium performance</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-droplet why-icon"></i>
+        <h4>Premium Oils</h4>
+        <p>Crafted with the finest natural ingredients</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-gift why-icon"></i>
+        <h4>Luxury Packaging</h4>
+        <p>Heirloom quality bottles & boxes</p>
+      </div>
+      <div class="why-card">
+        <i class="fa-solid fa-sun why-icon"></i>
+        <h4>Made for India</h4>
+        <p>Perfect for Indian weather & skin</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="offer-banner">
+  <div class="offer-text">
+    <div class="offer-eyebrow"><i class="fa-solid fa-star" style="font-size:9px"></i> LIMITED TIME OFFER</div>
+    <div class="offer-title">Flat ₹749 Only</div>
+    <div class="offer-subtitle">On Both Signature Fragrances</div>
+    <div id="countdown">Loading timer...</div>
+    <a href="#products" class="btn-gold">SHOP NOW</a>
+  </div>
+  <div class="offer-bottles">
+    <img src="img2.jpeg" alt="ERA" onerror="this.onerror=null;this.src='https://placehold.co/150x200/222/aaa?text=ERA';" />
+    <img src="img1.jpeg" alt="AMIRAH" onerror="this.onerror=null;this.src='https://placehold.co/150x200/3a2015/ccc?text=AMIRAH';" />
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-section">
+  <div class="proof-stars">★★★★★</div>
+  <div class="proof-row">
+    <div class="proof-stat">
+      <div class="proof-num">4.8<span style="font-size:.5em;color:var(--muted)">/5</span></div>
+      <div class="proof-label">Average Rating</div>
+    </div>
+    <div class="proof-divider"></div>
+    <div class="proof-stat">
+      <div class="proof-num">10,000+</div>
+      <div class="proof-label">Happy Customers</div>
+    </div>
+  </div>
+  <p class="proof-quote">"The gold standard of Indian luxury perfumery."</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo" style="color:#fff;">
+        <div class="logo-icon">✦</div>
+        <span class="logo-text">NAJM</span>
+      </div>
+      <p class="footer-tagline">Indian luxury fragrances that transcend trends.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://wa.me/6397705445" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <a href="#products">Shop</a>
+      <a href="#">Collections</a>
+      <a href="#">Our Story</a>
+      <a href="#">Journal</a>
+    </div>
+
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="#" onclick="showCOD(); return false;">Cash on Delivery</a>
+      <a href="#">Track Order</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-wa">WHATSAPP</div>
+      <a href="https://wa.me/6397705445" class="footer-wa-num"><i class="fa-brands fa-whatsapp"></i>6397705445</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 NAJM Fragrances. All rights reserved.</span>
+    <span>Made with ♥ in India</span>
+  </div>
+</footer>
+
+<!-- CART OVERLAY + DRAWER -->
+<div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()">×</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-price" id="cart-total">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">CHECKOUT SECURELY</button>
+    <p class="cart-cod"><i class="fa-solid fa-truck"></i> &nbsp;Cash on Delivery Available</p>
+  </div>
+</div>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price, img) {
+    const existing = cart.find(i => i.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, img, qty: 1 });
+    }
+    updateCartCount();
+    showToast(`✓ ${name} added to cart`);
+    renderCart();
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    updateCartCount();
+    renderCart();
+  }
+
+  function updateCartCount() {
+    const total = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cart-count').textContent = total;
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="cart-empty"><i class="fa-solid fa-bag-shopping"></i><p>Your cart is empty</p></div>`;
+      document.getElementById('cart-total').textContent = '₹0';
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((item, i) => {
+      total += item.price * item.qty;
+      html += `
+        <div class="cart-item">
+          <div class="cart-item-thumb">
+            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" />
+          </div>
+          <div class="cart-item-details">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-sub">50ml • Extrait de Parfum${item.qty > 1 ? ` × ${item.qty}` : ''}</div>
+            <div class="cart-item-price">₹${item.price * item.qty}</div>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${i})">×</button>
+        </div>`;
+    });
+    container.innerHTML = html;
+    document.getElementById('cart-total').textContent = `₹${total}`;
+  }
+
+  function toggleCart() {
+    const drawer = document.getElementById('cart-drawer');
+    const overlay = document.getElementById('cart-overlay');
+    const isOpen = drawer.classList.contains('open');
+    if (isOpen) {
+      drawer.classList.remove('open');
+      overlay.classList.remove('open');
+      document.body.style.overflow = '';
+    } else {
+      renderCart();
+      drawer.classList.add('open');
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function checkout() {
+    if (cart.length === 0) return;
+    alert('🎉 Thank you for shopping with NAJM!\n\nYour order has been placed.\nCash on Delivery is available pan-India.');
+    cart = [];
+    updateCartCount();
+    toggleCart();
+  }
+
+  function showCOD() {
+    alert('✅ Cash on Delivery is available pan-India.\nPay when your NAJM fragrance arrives at your door.');
+  }
+
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<i class="fa-solid fa-check-circle" style="color:var(--gold)"></i> ${msg}`;
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2800);
+  }
+
+  // Countdown — 48h from page load
+  (function countdown() {
+    let seconds = 48 * 3600;
+    function tick() {
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      const el = document.getElementById('countdown');
+      if (el) el.textContent = `⏱ ${h}h ${m}m ${s}s remaining`;
+      if (seconds > 0) { seconds--; setTimeout(tick, 1000); }
+      else { if (el) el.textContent = 'Offer expired'; }
+    }
+    tick();
+  })();
+
+  // ESC to close cart
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('cart-drawer').classList.contains('open')) toggleCart();
+  });
+</script>
+</body>
+</html>
